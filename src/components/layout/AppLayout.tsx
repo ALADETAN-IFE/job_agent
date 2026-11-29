@@ -112,7 +112,13 @@ function getServerCollapsed(): boolean {
   return false;
 }
 
-export function AppLayout({ children }: { children: React.ReactNode }) {
+export function AppLayout({
+  children,
+  isMockMode = false,
+}: {
+  children: React.ReactNode;
+  isMockMode?: boolean;
+}) {
   const pathname = usePathname();
   const storedCollapsed = useSyncExternalStore(
     subscribe,
@@ -199,6 +205,14 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0 pb-20 md:pb-6">
+        {isMockMode && (
+          <div
+            role="status"
+            className="bg-amber-100 dark:bg-amber-950/80 border-b border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-200 px-4 py-2 text-xs sm:text-sm font-medium text-center"
+          >
+            Mock mode — AI responses are simulated using fixture data (USE_AI_MOCKS=true).
+          </div>
+        )}
         <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-6">
           {children}
         </main>

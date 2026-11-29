@@ -10,7 +10,7 @@ export interface ProfileDoc extends Document, Profile {
 const BulletSchema = new Schema(
   {
     id: { type: String, required: true },
-    text: { type: String, required: true },
+    text: { type: String, default: "" },
   },
   { _id: false }
 );
@@ -18,10 +18,10 @@ const BulletSchema = new Schema(
 const ExperienceItemMongooseSchema = new Schema(
   {
     id: { type: String, required: true },
-    company: { type: String, required: true },
-    role: { type: String, required: true },
+    company: { type: String, default: "" },
+    role: { type: String, default: "" },
     location: { type: String, default: "" },
-    startDate: { type: String, required: true },
+    startDate: { type: String, default: "" },
     endDate: { type: String, default: "Present" },
     current: { type: Boolean, default: false },
     bullets: { type: [BulletSchema], default: [] },
@@ -32,7 +32,7 @@ const ExperienceItemMongooseSchema = new Schema(
 const ProjectItemMongooseSchema = new Schema(
   {
     id: { type: String, required: true },
-    name: { type: String, required: true },
+    name: { type: String, default: "" },
     description: { type: String, default: "" },
     role: { type: String, default: "" },
     technologies: { type: [String], default: [] },
@@ -45,8 +45,8 @@ const ProjectItemMongooseSchema = new Schema(
 const EducationItemMongooseSchema = new Schema(
   {
     id: { type: String, required: true },
-    institution: { type: String, required: true },
-    degree: { type: String, required: true },
+    institution: { type: String, default: "" },
+    degree: { type: String, default: "" },
     field: { type: String, default: "" },
     startDate: { type: String, default: "" },
     endDate: { type: String, default: "" },

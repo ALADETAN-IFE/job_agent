@@ -78,4 +78,41 @@ describe("PUT /api/profile input validation", () => {
     const res = await PUT(req);
     expect(res.status).toBe(200);
   });
+
+  it("accepts saving a profile with empty startDate and empty bullet text", async () => {
+    const body = {
+      contact: {
+        name: "Test Candidate",
+        email: "candidate@example.com",
+      },
+      summary: "",
+      skills: [],
+      experience: [
+        {
+          id: "exp-1",
+          company: "Acme",
+          role: "Developer",
+          startDate: "",
+          endDate: "",
+          bullets: [
+            {
+              id: "b-1",
+              text: "",
+            },
+          ],
+        },
+      ],
+      projects: [],
+      education: [],
+    };
+
+    const req = new NextRequest("http://localhost:3000/api/profile", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+
+    const res = await PUT(req);
+    expect(res.status).toBe(200);
+  });
 });

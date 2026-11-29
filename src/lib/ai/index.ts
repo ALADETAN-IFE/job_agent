@@ -94,8 +94,7 @@ export class GeminiAiPipeline implements AiPipeline {
       return ensureStableIds(rawJson);
     } catch (firstError) {
       const errorType = firstError instanceof Error ? firstError.name : "UnknownError";
-      const errorMessage = firstError instanceof Error ? firstError.message : "Unknown error";
-      log.warn("parseCv first attempt failed, retrying", { errorType, errorMessage });
+      log.warn("parseCv first attempt failed, retrying", { errorType });
       // Retry once with error correction guidance
       try {
         const retryPrompt = `${createParseCvPrompt(cvText)}\n\nIMPORTANT: The previous output failed JSON validation. Please return strictly valid JSON conforming to the Profile schema without errors.`;
@@ -105,7 +104,7 @@ export class GeminiAiPipeline implements AiPipeline {
       } catch (retryError) {
         const errorType = retryError instanceof Error ? retryError.name : "UnknownError";
         const errorMessage = retryError instanceof Error ? retryError.message : "Unknown error";
-        log.error("parseCv failed after retry", { errorType, errorMessage });
+        log.error("parseCv failed after retry", { errorType });
         throw new Error(
           `Failed to parse CV with Gemini after retry: ${errorMessage}`
         );
@@ -138,18 +137,40 @@ export class GeminiAiPipeline implements AiPipeline {
   }
 }
 
+export function isMockMode(): boolean {
+  return process.env.USE_AI_MOCKS === "true";
+}
+
 export function createAiPipeline(): AiPipeline {
-  if (
-    process.env.USE_AI_MOCKS === "true" ||
-    !process.env.GEMINI_API_KEY ||
-    process.env.NODE_ENV === "test"
-  ) {
+  if (isMockMode() || process.env.NODE_ENV === "test") {
     log.info("using mock AI pipeline");
     return mockAi;
   }
+
+  if (!process.env.GEMINI_API_KEY) {
+    throw new Error(
+      "GEMINI_API_KEY is missing. Set GEMINI_API_KEY in .env.local or set USE_AI_MOCKS=true to use mock mode."
+    );
+  }
+
   log.info("using Gemini AI pipeline");
   return new GeminiAiPipeline();
 }
 
-export const ai: AiPipeline = createAiPipeline();
+let cachedPipeline: AiPipeline | null = null;
+
+function getAiPipeline(): AiPipeline {
+  if (!cachedPipeline) {
+    cachedPipeline = createAiPipeline();
+  }
+  return cachedPipeline;
+}
+
+export const ai: AiPipeline = {
+  parseCv: (cvText) => getAiPipeline().parseCv(cvText),
+  analyzeJob: (profile, job) => getAiPipeline().analyzeJob(profile, job),
+  tailorCv: (profile, job, analysis) => getAiPipeline().tailorCv(profile, job, analysis),
+  writeCoverLetter: (profile, job, analysis, toneSample) =>
+    getAiPipeline().writeCoverLetter(profile, job, analysis, toneSample),
+};
 export { MockAiPipeline, mockAi };
