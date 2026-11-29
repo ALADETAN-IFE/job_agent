@@ -32,6 +32,12 @@ jobs:
     needs: [repoguard-security-scan]
     runs-on: ubuntu-latest
     steps:
+      - name: Debug action path
+        run: |
+          pwd
+          ls -la .github/actions/setup-pnpm || true
+          git status --short || true
+          
       - name: Setup pnpm and dependencies
         uses: ./.github/actions/setup-pnpm/
 
