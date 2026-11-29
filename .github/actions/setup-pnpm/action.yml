@@ -1,0 +1,23 @@
+name: "Setup pnpm and Dependencies"
+description: "Checks out code, installs pnpm, sets up Node with pnpm cache, and installs dependencies"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Checkout Code
+      uses: actions/checkout@v6
+
+    - name: Install pnpm
+      uses: pnpm/action-setup@eae0cfeb286e66ffb5155f1a79b90583a127a68b # v2
+      with:
+        version: 11
+
+    - name: Set up Node.js with pnpm cache
+      uses: actions/setup-node@v6
+      with:
+        node-version: "22"
+        cache: "pnpm"
+
+    - name: Install Dependencies
+      run: pnpm install --frozen-lockfile
+      shell: bash
