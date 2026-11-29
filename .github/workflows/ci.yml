@@ -26,3 +26,38 @@ jobs:
         with:
           minimum-severity: "medium"
           fail-on: "high"
+
+  checks:
+    name: Build Frontend
+    needs: [repoguard-security-scan]
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v6
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@eae0cfeb286e66ffb5155f1a79b90583a127a68b # v2
+        with:
+          version: 11
+
+      - name: Install Dependencies
+        run: pnpm install
+
+      - name: Lint with ESLint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Build Application
+        run: pnpm build
+
+  
+  test:
+    name: Run tests
+    needs: checks
+
+    steps:
+      - name: testing with vitest
+        run: pnpm test
