@@ -33,7 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Setup pnpm and dependencies
-        uses: /.github/actions/setup-pnpm
+        uses: ../.github/actions/setup-pnpm
 
       - name: Lint with ESLint
         run: pnpm lint
@@ -50,7 +50,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Setup pnpm and dependencies
-        uses: /.github/actions/setup-pnpm
+        uses: ./.github/actions/setup-pnpm
 
       - name: Testing with Vitest
         run: pnpm test
