@@ -32,14 +32,11 @@ jobs:
     needs: [repoguard-security-scan]
     runs-on: ubuntu-latest
     steps:
-      - name: Debug action path
-        run: |
-          pwd
-          ls -la .github/actions/setup-pnpm || true
-          git status --short || true
-          
+      - name: Checkout Code
+        uses: actions/checkout@v6
+
       - name: Setup pnpm and dependencies
-        uses: ./.github/actions/setup-pnpm/
+        uses: ./.github/actions/setup-pnpm
 
       - name: Lint with ESLint
         run: pnpm lint
@@ -55,8 +52,11 @@ jobs:
     needs: checks
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout Code
+        uses: actions/checkout@v6
+
       - name: Setup pnpm and dependencies
-        uses: ./.github/actions/setup-pnpm/
+        uses: ./.github/actions/setup-pnpm
 
       - name: Testing with Vitest
         run: pnpm test
