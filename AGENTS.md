@@ -64,7 +64,7 @@ Run `pnpm typecheck && pnpm lint && pnpm test` after every meaningful change. Fi
  
 The CV contains personal data.
  
-- Secrets (`GEMINI_API_KEY`, `MONGODB_URI`) live only in `.env.local`. Never hardcode them, log them, commit them, or expose them to client code. Only `NEXT_PUBLIC_` variables may reach the browser, and no secret may use that prefix.
+- Secrets (`GEMINI_API_KEY`, `MONGODB_URI`) live only in `.env.local`. Never hardcode them, log them, commit them, or expose them to client code. Only `NEXT_PUBLIC_` variables may reach the browser, and no secret may use that prefix. And do not read their values
 - Keep `.env*` in `.gitignore`. Provide `.env.example` with placeholder values only. Never ask the owner to paste a real key into chat or code.
 - Never log CV text, profile content, job descriptions, or generated output. Log IDs and error types only.
 - All Gemini calls are server-side only and **must set `store: false`** so request content is not retained. Add a test that fails if any Gemini call omits it.

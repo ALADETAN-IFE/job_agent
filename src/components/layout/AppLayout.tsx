@@ -222,7 +222,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               key={item.href}
               href={item.href}
               aria-current={isActive ? "page" : undefined}
-              className={`flex-1 min-h-[48px] min-w-[48px] py-2 flex flex-col items-center justify-center gap-1 text-xs transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+              className={`flex-1 min-h-12 min-w-12 py-2 flex flex-col items-center justify-center gap-1 text-xs transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
                 isActive
                   ? "text-blue-600 dark:text-blue-400 font-semibold"
                   : "text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100"
