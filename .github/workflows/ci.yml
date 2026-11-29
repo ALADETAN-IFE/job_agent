@@ -31,10 +31,9 @@ jobs:
     name: Build Frontend
     needs: [repoguard-security-scan]
     runs-on: ubuntu-latest
-
     steps:
       - name: Setup pnpm and dependencies
-        uses: ./.github/actions/setup-pnpm
+        uses: /.github/actions/setup-pnpm
 
       - name: Lint with ESLint
         run: pnpm lint
@@ -45,15 +44,13 @@ jobs:
       - name: Build Application
         run: pnpm build
 
-  
   test:
     name: Run tests
     needs: checks
     runs-on: ubuntu-latest
-
     steps:
       - name: Setup pnpm and dependencies
-        uses: ./.github/actions/setup-pnpm
+        uses: /.github/actions/setup-pnpm
 
       - name: Testing with Vitest
         run: pnpm test
