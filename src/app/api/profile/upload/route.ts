@@ -23,7 +23,6 @@ export async function POST(req: NextRequest) {
 
     const fileName = file.name || "";
     const fileSizeKB = Math.round(file.size / 1024);
-    const mimeType = file.type || "(empty)";
     const isDocxExtension = fileName.toLowerCase().endsWith(".docx");
     const isDocxMime =
       file.type ===
@@ -32,10 +31,10 @@ export async function POST(req: NextRequest) {
       file.type === "application/octet-stream" ||
       !file.type; // Some browsers omit MIME type for docx
 
-    log.info("file received", { fileName, fileSizeKB, mimeType });
+    log.info("file received", { fileSizeKB });
 
-    if (!isDocxExtension && !isDocxMime) {
-      log.warn("rejected: invalid file type", { fileName, mimeType });
+    if (!isDocxExtension || !isDocxMime) {
+      log.warn("rejected: invalid file type");
       return NextResponse.json(
         { error: "Invalid file type. Only .docx files are accepted." },
         { status: 400 }
@@ -59,7 +58,7 @@ export async function POST(req: NextRequest) {
     const textLength = rawCvText?.trim().length ?? 0;
 
     if (!rawCvText || textLength === 0) {
-      log.warn("rejected: no text extracted from document", { fileName });
+      log.warn("rejected: no text extracted from document");
       return NextResponse.json(
         { error: "Unable to extract readable text from the uploaded document." },
         { status: 422 }
@@ -82,8 +81,7 @@ export async function POST(req: NextRequest) {
   } catch (err: unknown) {
     const durationMs = Date.now() - startMs;
     const errorType = err instanceof Error ? err.name : "UnknownError";
-    const errorMessage = err instanceof Error ? err.message : "Unknown error";
-    log.error("CV upload processing failed", { errorType, errorMessage, durationMs });
+    log.error("CV upload processing failed", { errorType, durationMs });
 
     return NextResponse.json(
       { error: "An error occurred while processing the uploaded CV." },

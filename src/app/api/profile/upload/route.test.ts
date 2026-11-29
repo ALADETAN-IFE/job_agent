@@ -47,6 +47,22 @@ describe("POST /api/profile/upload", () => {
     expect(data.error).toMatch(/Only .docx files are accepted/i);
   });
 
+  it("rejects files without .docx extension even when MIME is octet-stream", async () => {
+    const formData = new FormData();
+    const blob = new Blob(["fake content"], { type: "application/octet-stream" });
+    formData.append("file", blob, "resume.txt");
+
+    const req = new NextRequest("http://localhost:3000/api/profile/upload", {
+      method: "POST",
+      body: formData,
+    });
+
+    const res = await POST(req);
+    expect(res.status).toBe(400);
+    const data = await res.json();
+    expect(data.error).toMatch(/Only .docx files are accepted/i);
+  });
+
   it("rejects files larger than 5 MB", async () => {
     const formData = new FormData();
     // 5MB + 1 byte
