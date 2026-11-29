@@ -34,7 +34,7 @@ jobs:
 
     steps:
       - name: Setup pnpm and dependencies
-        uses: ../actions/setup-pnpm
+        uses: ./.github/actions/setup-pnpm
 
       - name: Lint with ESLint
         run: pnpm lint
@@ -53,7 +53,7 @@ jobs:
 
     steps:
       - name: Setup pnpm and dependencies
-        uses: ../actions/setup-pnpm
+        uses: ./.github/actions/setup-pnpm
 
       - name: Testing with Vitest
         run: pnpm test
